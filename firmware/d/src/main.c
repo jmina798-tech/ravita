@@ -132,11 +132,9 @@ int main(void)
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
 }
 
-if (tx_flag) {
-    tx_flag = 0;
-    int len = sprintf(uart_buf, "ADC:%u, Duty:%u, Stop:%u\r\n", adc_buf[0], pwm_duty, emergency_stop);
-    HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, len, 10);
-}
+int len = sprintf(uart_buf, "ADC:%u, Duty:%u, Stop:%u\r\n", adc_buf[0], pwm_duty, emergency_stop);
+HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, len, 10);
+HAL_Delay(500);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
