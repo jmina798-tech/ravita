@@ -112,6 +112,11 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
   HAL_ADCEx_Calibration_Start(&hadc1);
+    GPIO_InitTypeDef g = {0};
+  g.Pin = GPIO_PIN_6;
+  g.Mode = GPIO_MODE_OUTPUT_PP;
+  g.Speed = GPIO_SPEED_FREQ_HIGH;
+  HAL_GPIO_Init(GPIOA, &g);
   HAL_ADC_Start_DMA(&hadc1, (uint32_t*)adc_buf, 1);
   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
   HAL_TIM_Base_Start_IT(&htim3);
@@ -447,6 +452,10 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+  if (hadc->Instance == ADC1) HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_6);
+}
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
     static uint16_t cnt = 0;
     if (htim->Instance == TIM3) {
