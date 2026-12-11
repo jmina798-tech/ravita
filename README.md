@@ -36,4 +36,4 @@ AD2 아날로그 입력(0\~3.3V)을 1 kHz ADC+DMA로 취득해 20 kHz PWM 듀티
 
 ## 3. 시연 동영상 링크
 
-- https://youtu.be/xmbUuybf77Q  (비공개, `sckim@hknu.kr` 공유)
+- https://youtu.be/xmbUuybf77Q  (공개)
